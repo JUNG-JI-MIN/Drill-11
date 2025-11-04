@@ -36,6 +36,9 @@ class Ball:
             game_world.remove_object(self)
         if group == 'grass:ball':
             self.stopped = True
+            for a in game_world.collision_pairs['zombie:ball'][1]:
+                if a == self:
+                    game_world.collision_pairs['zombie:ball'][1].remove(a)
         if group == 'zombie:ball':
             game_world.remove_object(self)
 
