@@ -32,7 +32,7 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    balls = [Ball(random.randint(100,1600-100),60,0) for _ in range(10) ]
+    balls = [Ball(random.randint(100,1600-100),70,0) for _ in range(10) ]
     game_world.add_objects(balls,1)
 
     #소년과 볼 사이 충돌 검사가 필요하다는 정보를 추가.
