@@ -23,6 +23,8 @@ def handle_events():
 
 def init():
     global boy
+    global balls
+    global zombies
 
     grass = Grass()
     game_world.add_object(grass, 0)
@@ -30,10 +32,21 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    balls = [Ball(random.randint(100,1600-100),60,0) for _ in range(10) ]
+    game_world.add_objects(balls,1)
+
+    #소년과 볼 사이 충돌 검사가 필요하다는 정보를 추가.
+    game_world.add_collision_pair('boy:ball',boy,None)
+    game_world.add_collision_pair('grass:ball',grass,None)
+    for ball in balls:
+        game_world.add_collision_pair('boy:ball',None,ball)
+
+    zombies = [Zombie() for _ in range(4)]
+    game_world.add_objects(zombies,1)
 
 def update():
     game_world.update()
-
+    game_world.handle_collisions()
 
 def draw():
     clear_canvas()

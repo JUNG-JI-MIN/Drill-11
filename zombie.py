@@ -35,6 +35,7 @@ class Zombie:
         self.dir = random.choice([-1,1])
 
 
+
     def get_bb(self):
         return self.x - 100, self.y - 100, self.x + 100, self.y + 100
 
