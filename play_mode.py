@@ -37,12 +37,16 @@ def init():
 
     #소년과 볼 사이 충돌 검사가 필요하다는 정보를 추가.
     game_world.add_collision_pair('boy:ball',boy,None)
+    game_world.add_collision_pair('boy:zombie',boy,None)
+
     game_world.add_collision_pair('grass:ball',grass,None)
     for ball in balls:
         game_world.add_collision_pair('boy:ball',None,ball)
 
     zombies = [Zombie() for _ in range(4)]
     game_world.add_objects(zombies,1)
+    for zombie in zombies:
+        game_world.add_collision_pair('boy:zombie',None,zombie)
 
 def update():
     game_world.update()
